@@ -4,7 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ASCII ART</title>
-    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #cbd5e1;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        .logo {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+    <link rel="stylesheet" href="/style.css?v=4.0">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,39 +43,40 @@
         <div class="main-content">
             <!-- Sidebar -->
             <aside class="sidebar">
-                <div class="panel config-panel">
+                <div class="config-panel">
                     <div class="panel-section">
                         <div class="section-title">
-                            <div><span class="icon">A</span> FONT CONFIG</div>
+                            <div><span class="icon">Aa</span> FONT STYLE</div>
                         </div>
                         <div class="btn-grid">
-                            <button class="config-btn active">Standard</button>
-                            <button class="config-btn">Shadow</button>
-                            <button class="config-btn">ThinkerToy</button>
+                            <button type="submit" name="banner" value="standard" form="asciiForm" class="config-btn active">Standard</button>
+                            <button type="submit" name="banner" value="shadow" form="asciiForm" class="config-btn">Shadow</button>
+                            <button type="submit" name="banner" value="thinkertoy" form="asciiForm" class="config-btn">ThinkerToy</button>
                         </div>
                     </div>
 
                     <div class="panel-section">
                         <div class="section-title">
-                            <div><i class="fas fa-arrows-alt-h" style="margin-right: 5px;"></i> WIDTH</div>
+                            <div><i class="fas fa-arrows-alt-h" style="margin-right: 8px;"></i> WIDTH</div>
                             <span class="value">120CH</span>
                         </div>
                         <div class="range-container">
                             <input type="range" min="40" max="180" value="120" class="custom-range" id="widthRange">
                             <div class="range-labels">
                                 <span>40</span>
+                                <span>110</span>
                                 <span>180</span>
                             </div>
                         </div>
                     </div>
 
-
+                   
                     <div class="action-buttons">
-                        <button class="action-btn primary">
-                            <i class="far fa-copy"></i> COPY TO CLIPBOARD
+                        <button type="submit" form="asciiForm" class="action-btn primary">
+                            <i class="fas fa-magic"></i> GENERATE ASCII ART
                         </button>
                         <button class="action-btn secondary">
-                            <i class="fas fa-download"></i> DOWNLOAD .TXT
+                            <i class="fas fa-download"></i> DOWNLOAD AS .TXT
                         </button>
                     </div>
                 </div>
@@ -65,25 +84,34 @@
 
             <!-- Main Input/Output Area -->
             <main class="workspace">
-                <div class="input-panel panel">
-                    <textarea class="message-input" placeholder="Type message to convert..." rows="2"></textarea>
+                <div class="input-panel">
+                    <div class="input-header">
+                        <span class="prompt">INPUT TEXT</span>
+                        <span class="status">READY</span>
+                    </div>
+                    <form id="asciiForm" method="POST" action="/">
+                        <textarea name="text" class="message-input" placeholder="Enter your text here to generate ASCII art..." rows="2" required></textarea>
+                        <button type="submit" class="submit-btn" style="display: none;">Generate</button>
+                    </form>
                 </div>
 
-                <div class="output-panel panel">
+                <div class="output-panel">
                     <div class="output-header">
                         <div class="window-controls">
-                            <span class="dot close"></span>
-                            <span class="dot min"></span>
-                            <span class="dot max"></span>
+                            <span class="dot close" title="Close"></span>
+                            <span class="dot min" title="Minimize"></span>
+                            <span class="dot max" title="Maximize"></span>
                         </div>
-                        <span class="title">OUTPUT STREAM</span>
+                        <span class="title">ASCII ART OUTPUT</span>
+                        <div class="stats">
+                            <span class="enc">LIVE</span>
+                            <span>CHARS: 0</span>
+                        </div>
                     </div>
-                    <div class="ascii-output">
+                    <div class="ascii-output" id="asciiOutput">
                         {{.}}
                     </div>
-                    <div class="fullscreen-btn">
-                        <i class="fas fa-expand"></i>
-                    </div>
+                    
                 </div>
             </main>
         </div>
@@ -91,14 +119,15 @@
         <!-- Footer -->
         <footer class="app-footer">
             <div class="footer-left">
-                <div class="footer-logo">ASCII.ME CORE</div>
-                <div class="copyright">© 2024 ASCII.ME CORE - SYSTEM REV 8.0</div>
+                <div class="footer-logo">ASCII ART GENERATOR</div>
+                <div class="copyright">© 2024 - Built with Go • Version 2.0</div>
             </div>
             <nav class="footer-links">
-                <a href="#">SOURCE</a>
-                <a href="#">API</a>
-                <a href="#">LICENSE</a>
-                <a href="#">SUPPORT</a>
+                <a href="#"><i class="fab fa-github" style="margin-right: 6px;"></i>SOURCE</a>
+                <a href="#"><i class="fas fa-code" style="margin-right: 6px;"></i>API</a>
+                <a href="#"><i class="fas fa-file-contract" style="margin-right: 6px;"></i>LICENSE</a>
+                <a href="#"><i class="fas fa-question-circle" style="margin-right: 6px;"></i>HELP</a>
+                <a href="#"><i class="fas fa-envelope" style="margin-right: 6px;"></i>CONTACT</a>
             </nav>
         </footer>
     </div>
