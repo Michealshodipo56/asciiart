@@ -1,6 +1,23 @@
+<div align="center">
+  <a href="https://asciiarts.vercel.app/"><img src=".github/readme-banner.svg" alt="ASCII Art Generator project preview" width="900"></a>
+
 # ASCII Art Generator
 
-A web-based ASCII art generator built with Go, HTML, and CSS.
+**Turn words into type you can see.**
+
+[![Open live site](https://img.shields.io/badge/Open%20live%20site-96D58B?style=for-the-badge&logo=vercel&logoColor=121212)](https://asciiarts.vercel.app/)
+
+</div>
+
+Go-powered ASCII art web app with three text styles and browser-based output.
+
+## At a glance
+
+| Explore | What it does |
+| --- | --- |
+| **Enter text** | Start with a short phrase or test the character set. |
+| **Pick a style** | Switch among Standard, Shadow and ThinkerToy. |
+| **Generate** | Preview the rendered characters in the browser. |
 
 ## Features
 
